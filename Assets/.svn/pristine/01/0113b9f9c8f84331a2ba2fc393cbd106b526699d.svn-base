@@ -1,0 +1,21 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class SetScreenSize : MonoBehaviour
+{
+    private RectTransform rectTransform;
+
+    private void Awake()
+    {
+        rectTransform = GetComponent<RectTransform>();
+        UpdateSize();
+    }
+
+    private void UpdateSize()
+    {
+        rectTransform.anchorMin = Vector2.zero;
+        rectTransform.anchorMax = Vector2.one;
+        rectTransform.offsetMin = Vector2.zero; // Left, Bottom
+        rectTransform.offsetMax = Vector2.zero; // Right, Top
+    }
+}

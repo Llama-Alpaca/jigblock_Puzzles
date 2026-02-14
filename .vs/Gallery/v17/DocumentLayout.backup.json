@@ -1,0 +1,85 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\23077\\Documents\\Gallery\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E0245C97-6837-B8B0-77E9-552DB424EEA7}|Assembly-CSharp.csproj|c:\\users\\23077\\documents\\gallery\\assets\\scripts\\gallerycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0245C97-6837-B8B0-77E9-552DB424EEA7}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gallerycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0245C97-6837-B8B0-77E9-552DB424EEA7}|Assembly-CSharp.csproj|C:\\Users\\23077\\Documents\\Gallery\\assets\\scripts\\myswipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0245C97-6837-B8B0-77E9-552DB424EEA7}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\myswipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0245C97-6837-B8B0-77E9-552DB424EEA7}|Assembly-CSharp.csproj|C:\\Users\\23077\\Documents\\Gallery\\assets\\scripts\\nestedscrollmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0245C97-6837-B8B0-77E9-552DB424EEA7}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\nestedscrollmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0245C97-6837-B8B0-77E9-552DB424EEA7}|Assembly-CSharp.csproj|C:\\Users\\23077\\Documents\\Gallery\\assets\\scripts\\imagepiece.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0245C97-6837-B8B0-77E9-552DB424EEA7}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\imagepiece.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GalleryController.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\Gallery\\Assets\\Scripts\\GalleryController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GalleryController.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\Gallery\\Assets\\Scripts\\GalleryController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GalleryController.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAADwvzIAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-01T08:55:33.788Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MySwipeController.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\Gallery\\Assets\\Scripts\\MySwipeController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MySwipeController.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\Gallery\\Assets\\Scripts\\MySwipeController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MySwipeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-01T07:13:44.653Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "NestedScrollManager.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\Gallery\\Assets\\Scripts\\NestedScrollManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\NestedScrollManager.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\Gallery\\Assets\\Scripts\\NestedScrollManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\NestedScrollManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-01T07:13:31.813Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ImagePiece.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\Gallery\\Assets\\Scripts\\ImagePiece.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\ImagePiece.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\Gallery\\Assets\\Scripts\\ImagePiece.cs",
+              "RelativeToolTip": "Assets\\Scripts\\ImagePiece.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAK4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-01T07:02:41.161Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

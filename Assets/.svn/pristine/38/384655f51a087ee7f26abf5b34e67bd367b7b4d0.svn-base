@@ -1,0 +1,60 @@
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UI;
+
+[RequireComponent(typeof(RectTransform))]
+[RequireComponent(typeof(Image))]
+public class BackGround : MonoBehaviour
+{
+    private RectTransform rectTransform;
+    private Image image;
+
+    private void Awake()
+    {
+        image = GetComponent<Image>();
+        rectTransform = GetComponent<RectTransform>();
+
+        image.preserveAspect = true;// ±£³ÖÍ¼Æ¬±ÈÀý
+    }
+
+    private void Start()
+    {
+        BackGroundFit();
+    }
+
+    private void BackGroundFit()
+    {
+        if (image == null || rectTransform == null) return;
+
+        rectTransform.anchorMin = Vector2.zero;
+        rectTransform.anchorMax = Vector2.one;
+        rectTransform.offsetMin = Vector2.zero;
+        rectTransform.offsetMax = Vector2.zero;
+
+        float imageWidth = image.sprite.texture.width;
+        float imageHeight = image.sprite.texture.height;
+        float imageRatio = imageWidth / imageHeight;
+
+        float rectWidth = rectTransform.rect.width;
+        float rectHeight = rectTransform.rect.height;
+        float rectRatio = rectWidth / rectHeight;
+
+
+        if (imageRatio > rectRatio)
+        {
+            float newWidth = rectHeight * imageRatio;
+            float extraWidth = (newWidth - rectWidth) / 2f;
+            rectTransform.offsetMin = new Vector2(-extraWidth, 0f);
+            rectTransform.offsetMax = new Vector2(extraWidth, 0f);
+        }
+        else
+        {
+            float newHeight = rectWidth / imageRatio;
+            float extraHeight = (newHeight - rectHeight) / 2f;
+            rectTransform.offsetMin = new Vector2(0f, -extraHeight);
+            rectTransform.offsetMax = new Vector2(0f, extraHeight);
+        }
+    }
+}

@@ -1,0 +1,82 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+[RequireComponent(typeof(RectTransform))]
+public class Tabs2 : MonoBehaviour, IBeginDragHandler, IEndDragHandler
+{
+    [SerializeField] private RectTransform tab1;
+    [SerializeField] private RectTransform tab2;
+    [SerializeField] private float tabHeight = 100f;
+    [SerializeField] private float swipeThreshold = 100f; // 滑动阈值
+
+    private GameObject likeList;
+    private GameObject dislikeList;
+    private ScrollRect scrollRect;
+
+    private Vector2 dragStartPos;
+    private bool isLikeList = true;
+
+    private void Start()
+    {
+        likeList = GameObject.Find("LikeList");
+        dislikeList = GameObject.Find("DislikeList");
+        scrollRect = GetComponent<ScrollRect>();
+
+        likeList.SetActive(true);
+        dislikeList.SetActive(false);
+
+        tab1.anchorMin = new Vector2(0 / 2f, 0);
+        tab2.anchorMin = new Vector2(1 / 2f, 0);
+        tab1.anchorMax = new Vector2(1 / 2f, 0);
+        tab2.anchorMax = new Vector2(2 / 2f, 0);
+        tab1.pivot = new Vector2(0.5f, 0);
+        tab2.pivot = new Vector2(0.5f, 0);
+        tab1.anchoredPosition = new Vector2(0f, 1500f);
+        tab2.anchoredPosition = new Vector2(0f, 1500f);
+        tab1.sizeDelta = new Vector2(0f, tabHeight);
+        tab2.sizeDelta = new Vector2(0f, tabHeight);
+
+        tab1.GetComponent<Button>().onClick.AddListener(() => GoToLikeList());
+        tab2.GetComponent<Button>().onClick.AddListener(() => GoToDislikeList());
+    }
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        dragStartPos = eventData.position;
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        float diffX = eventData.position.x - dragStartPos.x;
+        if (Mathf.Abs(diffX) > swipeThreshold)
+        {
+            if (diffX < 0 && isLikeList)
+            {
+                // 向左滑动，切换到 Dislike
+                GoToDislikeList();
+            }
+            else if (diffX > 0 && !isLikeList)
+            {
+                // 向右滑动，切换到 Like
+                GoToLikeList();
+            }
+        }
+    }
+
+    private void GoToLikeList()
+    {
+        if (isLikeList) return;
+        isLikeList = true;
+        likeList.SetActive(true);
+        dislikeList.SetActive(false);
+    }
+
+    private void GoToDislikeList()
+    {
+        if (!isLikeList) return;
+        isLikeList = false;
+        likeList.SetActive(false);
+        dislikeList.SetActive(true);
+    }
+}

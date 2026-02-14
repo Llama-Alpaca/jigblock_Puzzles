@@ -1,0 +1,166 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\23077\\Documents\\tuku\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|C:\\Users\\23077\\Documents\\tuku\\assets\\scripts\\imageitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\imageitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|c:\\users\\23077\\documents\\tuku\\assets\\scripts\\myswipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\myswipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|C:\\Users\\23077\\Documents\\tuku\\assets\\scripts\\mycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\mycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|C:\\Users\\23077\\Documents\\tuku\\assets\\scripts\\gallerycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gallerycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|C:\\Users\\23077\\Documents\\tuku\\assets\\scripts\\background.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\background.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|C:\\Users\\23077\\Documents\\tuku\\assets\\scripts\\photolist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\photolist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|C:\\Users\\23077\\Documents\\tuku\\assets\\scripts\\recommendphotos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\recommendphotos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|C:\\Users\\23077\\Documents\\tuku\\assets\\scripts\\nestedscrollmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\nestedscrollmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|C:\\Users\\23077\\Documents\\tuku\\assets\\scripts\\aaa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AC809599-0B77-7D84-F028-29B42A3F73CE}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\aaa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MySwipeController.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\MySwipeController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MySwipeController.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\MySwipeController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MySwipeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:07:40.239Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PhotoList.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\PhotoList.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PhotoList.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\PhotoList.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PhotoList.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:06:48.717Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ImageItem.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\ImageItem.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\ImageItem.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\ImageItem.cs",
+              "RelativeToolTip": "Assets\\Scripts\\ImageItem.cs",
+              "ViewState": "AgIAANIAAAAAAAAAAAAAAHkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:05:50.202Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "BackGround.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\BackGround.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\BackGround.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\BackGround.cs",
+              "RelativeToolTip": "Assets\\Scripts\\BackGround.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:03:59.829Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GalleryController.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\GalleryController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GalleryController.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\GalleryController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GalleryController.cs",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:04:33.774Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MyController.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\MyController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MyController.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\MyController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MyController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:04:00.36Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "NestedScrollManager.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\NestedScrollManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\NestedScrollManager.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\NestedScrollManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\NestedScrollManager.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAABsAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:09:52.824Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "RecommendPhotos.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\RecommendPhotos.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\RecommendPhotos.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\RecommendPhotos.cs",
+              "RelativeToolTip": "Assets\\Scripts\\RecommendPhotos.cs",
+              "ViewState": "AgIAAJYAAAAAAAAAAABIwB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:15:56.502Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AAA.cs",
+              "DocumentMoniker": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\AAA.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\AAA.cs",
+              "ToolTip": "C:\\Users\\23077\\Documents\\tuku\\Assets\\Scripts\\AAA.cs",
+              "RelativeToolTip": "Assets\\Scripts\\AAA.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:03:58.821Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

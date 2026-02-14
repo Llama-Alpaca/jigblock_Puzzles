@@ -1,0 +1,209 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+
+public class RecommendPhotos : MonoBehaviour, IBeginDragHandler, IEndDragHandler
+{
+    public GameObject itemPrefab;
+    public int itemCount = 5;
+    public float itemWidth = 384f;
+    public float itemHeight = 384f;
+    public float snapSpeed = 20f;
+    public float snapThreshold = 1f;
+
+    private ScrollRect scrollRect;
+    private RectTransform content;
+    private int itemsVisible = 3;
+    private List<RectTransform> itemPool = new List<RectTransform>();
+    public List<string> imagePaths = new();
+    private int topItemIndex = -1;
+
+    private bool isDragging = false;
+    private bool shouldSnap = false;
+    private float targetSnapPosition;
+    private float dragStartPosition;
+    private float lastDragPosition;
+    private float dragVelocity;
+
+    private float autoScrollTimer = 0f; // 自动轮播计时器
+    private int currentIndex = 0;       // 当前轮播索引
+
+    private void Start()
+    {
+        scrollRect = GetComponent<ScrollRect>();
+        content = scrollRect.content;
+
+        scrollRect.horizontal = true;
+        scrollRect.horizontalScrollbar.gameObject.SetActive(false);
+        scrollRect.vertical = false;
+        scrollRect.inertia = false;
+        scrollRect.movementType = ScrollRect.MovementType.Clamped;
+
+        EnsureAnchors(content);
+
+        float totalWidth = itemCount * scrollRect.GetComponent<RectTransform>().rect.width;
+        content.sizeDelta = new Vector2(totalWidth, itemHeight);
+
+        for (int i = 0; i < itemsVisible; i++)
+        {
+            GameObject go = Instantiate(itemPrefab, content);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            EnsureAnchors(rt);
+            itemPool.Add(rt);
+
+            // 为每个图片项设置状态变化回调
+            var imageButton = rt.GetComponent<ImageItem>();
+            imageButton.OnPreferenceChanged = OnImagePreferenceChanged;
+        }
+
+        scrollRect.onValueChanged.AddListener(_ => UpdateItems());
+        StartCoroutine(InitializeAfterDelay()); // 等待一帧，确保其他初始化完成
+
+        autoScrollTimer = 0f; // 初始化计时器
+        currentIndex = 0;     // 初始化索引
+    }
+
+    private IEnumerator InitializeAfterDelay()
+    {
+        yield return null;
+        Refresh();
+    }
+
+    private void Update()
+    {
+        if (!isDragging && shouldSnap)
+        {
+            float currentX = content.anchoredPosition.x;
+            float newX = Mathf.Lerp(currentX, targetSnapPosition, snapSpeed * Time.deltaTime);
+
+            if (Mathf.Abs(newX - targetSnapPosition) < 1f)
+            {
+                newX = targetSnapPosition;
+                shouldSnap = false;
+            }
+
+            content.anchoredPosition = new Vector2(newX, content.anchoredPosition.y);
+            UpdateItems();
+        }
+
+        //自动轮播
+        if (!isDragging && imagePaths.Count > 1)
+        {
+            autoScrollTimer += Time.deltaTime;
+            if (autoScrollTimer >= 5f)
+            {
+                autoScrollTimer = 0f;
+                currentIndex = (currentIndex + 1) % imagePaths.Count;
+                targetSnapPosition = -currentIndex * scrollRect.GetComponent<RectTransform>().rect.width;
+                shouldSnap = true;
+            }
+        }
+    }
+
+    private void UpdateItems()
+    {
+        float scrollPosition = -content.anchoredPosition.x;
+        int firstVisibleIndex = Mathf.FloorToInt(scrollPosition / scrollRect.GetComponent<RectTransform>().rect.width);
+
+        for (int i = 0; i < itemPool.Count; i++)
+        {
+            int index = firstVisibleIndex + i;
+            if (index < 0 || index >= imagePaths.Count)
+            {
+                itemPool[i].gameObject.SetActive(false);
+                continue;
+            }
+
+            var rt = itemPool[i];
+            var item = rt.GetComponent<ImageItem>();
+            item.SetImage(imagePaths[index]);
+            rt.gameObject.SetActive(true);
+
+            item.UpdateButtonStates();
+
+            float x = index * scrollRect.GetComponent<RectTransform>().rect.width + (scrollRect.GetComponent<RectTransform>().rect.width - itemWidth) / 2;
+            rt.anchoredPosition = new Vector2(x, 0);
+            rt.sizeDelta = new Vector2(itemWidth, itemHeight);
+            rt.gameObject.SetActive(true);
+        }
+    }
+
+    public void Refresh()
+    {
+        if (content == null)
+        {
+            return;
+        }
+        
+        content.anchoredPosition = Vector2.zero;
+        topItemIndex = -1;
+        currentIndex = 0;
+        autoScrollTimer = 0f;
+        UpdateItems();
+    }
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        isDragging = true;
+        shouldSnap = false;
+        dragStartPosition = content.anchoredPosition.x;
+        lastDragPosition = dragStartPosition;
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        isDragging = false;
+
+        dragVelocity = (content.anchoredPosition.x - lastDragPosition) / Time.deltaTime;
+
+        if (Mathf.Abs(dragVelocity) < snapThreshold)
+        {
+            SnapToNearestItem();
+        }
+        else
+        {
+            StartCoroutine(CheckForSnap());
+        }
+    }
+
+    private IEnumerator CheckForSnap()
+    {
+        float lastPosition = content.anchoredPosition.x;
+        yield return new WaitForSeconds(0.1f);
+
+        while (Mathf.Abs(content.anchoredPosition.x - lastPosition) > 1f)
+        {
+            lastPosition = content.anchoredPosition.x;
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        SnapToNearestItem();
+    }
+
+    private void SnapToNearestItem()
+    {
+        float currentX = Mathf.Abs(content.anchoredPosition.x);
+        int nearestIndex = Mathf.RoundToInt(currentX / scrollRect.GetComponent<RectTransform>().rect.width);
+        nearestIndex = Mathf.Clamp(nearestIndex, 0, itemCount - 1);
+
+        targetSnapPosition = -nearestIndex * scrollRect.GetComponent<RectTransform>().rect.width;
+        shouldSnap = true;
+
+        currentIndex = nearestIndex;
+    }
+
+    void EnsureAnchors(RectTransform rt)
+    {
+        rt.anchorMin = new Vector2(0, 0.5f);
+        rt.anchorMax = new Vector2(0, 0.5f);
+        rt.pivot = new Vector2(0, 0.5f);
+    }
+
+    private void OnImagePreferenceChanged()
+    {
+        // 刷新所有可见的图片项状态
+        UpdateItems();
+    }
+}

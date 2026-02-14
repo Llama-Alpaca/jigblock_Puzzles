@@ -1,0 +1,168 @@
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.Networking;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+
+public class ImageItem1 : MonoBehaviour
+{
+    public Image image;
+    public Button likeButton;
+    public Button dislikeButton;
+    [HideInInspector] public string imagePath;
+
+    private static HashSet<string> likeImages;
+    private static HashSet<string> dislikeImages;
+
+    private const string LIKE_KEY = "like_images";
+    private const string DISLIKE_KEY = "dislike_images";
+
+    public System.Action OnPreferenceChanged;
+    public static event Action OnPreferenceChangedGlobal;
+
+    void Awake()
+    {
+        InitCache();
+        likeButton.onClick.AddListener(ClickLike);
+        dislikeButton.onClick.AddListener(ClickDislike);
+    }
+
+    public void SetImage(string path)
+    {
+        imagePath = path;
+        StartCoroutine(LoadImageAsync(path));
+    }
+
+    // 图片加载
+    IEnumerator LoadImageAsync(string path)
+    {
+        image.color = new Color(1, 1, 1, 0); // 开始时透明
+        string fullPath = System.IO.Path.Combine(Application.streamingAssetsPath + "/预览图资源", path);
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+        UnityWebRequest request = UnityWebRequestTexture.GetTexture(fullPath);
+#else
+        UnityWebRequest request = UnityWebRequestTexture.GetTexture("file://" + fullPath);
+#endif
+
+        yield return request.SendWebRequest();
+
+        if (request.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError("加载图片失败: " + request.error);
+            yield break;
+        }
+
+        Texture2D texture = DownloadHandlerTexture.GetContent(request);
+        if (texture != null)
+        {
+            Sprite sprite = Sprite.Create(texture,
+                new Rect(0, 0, texture.width, texture.height),
+                new Vector2(0.5f, 0.5f));
+            image.sprite = sprite;
+
+            StartCoroutine(FadeIn());
+        }
+    }
+
+    // 淡入效果
+    IEnumerator FadeIn()
+    {
+        float duration = 0.5f;
+        float timer = 0f;
+
+        while (timer < duration)
+        {
+            float alpha = timer / duration;
+            image.color = new Color(1, 1, 1, alpha);
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        image.color = Color.white;
+    }
+
+    // like/dislike 缓存
+    private void InitCache()
+    {
+        if (likeImages == null)
+        {
+            string likePrefs = PlayerPrefs.GetString(LIKE_KEY, "");
+            likeImages = new HashSet<string>(likePrefs.Split(new[] { ';' }, System.StringSplitOptions.RemoveEmptyEntries));
+        }
+
+        if (dislikeImages == null)
+        {
+            string dislikePrefs = PlayerPrefs.GetString(DISLIKE_KEY, "");
+            dislikeImages = new HashSet<string>(dislikePrefs.Split(new[] { ';' }, System.StringSplitOptions.RemoveEmptyEntries));
+        }
+    }
+
+    private void ClickLike()
+    {
+        bool isLiked = likeImages.Contains(imagePath);
+
+        if (isLiked)
+        {
+            likeImages.Remove(imagePath);
+        }
+        else
+        {
+            likeImages.Add(imagePath);
+            dislikeImages.Remove(imagePath);
+        }
+
+        SaveAll();
+        UpdateButtonStates();
+        OnPreferenceChanged?.Invoke();
+    }
+
+    private void ClickDislike()
+    {
+        bool isDisliked = dislikeImages.Contains(imagePath);
+
+        if (isDisliked)
+        {
+            dislikeImages.Remove(imagePath);
+        }
+        else
+        {
+            dislikeImages.Add(imagePath);
+            likeImages.Remove(imagePath);
+        }
+
+        SaveAll();
+        UpdateButtonStates();
+        OnPreferenceChanged?.Invoke();
+    }
+
+    public void UpdateButtonStates()
+    {
+        bool liked = likeImages.Contains(imagePath);
+        bool disliked = dislikeImages.Contains(imagePath);
+
+        likeButton.GetComponent<Image>().color = liked ? Color.green : Color.white;
+        dislikeButton.GetComponent<Image>().color = disliked ? Color.red : Color.white;
+    }
+
+    private void SaveAll()
+    {
+        PlayerPrefs.SetString(LIKE_KEY, string.Join(";", likeImages));
+        PlayerPrefs.SetString(DISLIKE_KEY, string.Join(";", dislikeImages));
+        PlayerPrefs.Save();
+        OnPreferenceChangedGlobal?.Invoke();
+    }
+
+    public static bool HasLike(string path)
+    {
+        // if (likeImages == null) new ImageItem().InitCache();
+        return likeImages.Contains(path);
+    }
+
+    public static bool HasDislike(string path)
+    {
+        // if (dislikeImages == null) new ImageItem().InitCache();
+        return dislikeImages.Contains(path);
+    }
+}

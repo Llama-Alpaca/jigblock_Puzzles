@@ -1,0 +1,225 @@
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.Networking;
+using System;
+using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
+using System.Threading;
+
+public class ImageItem : MonoBehaviour
+{
+    public Image image;
+    public Button likeButton;
+    public Button dislikeButton;
+    [HideInInspector] public string imagePath;
+
+    private static HashSet<string> likeImages;
+    private static HashSet<string> dislikeImages;
+    private static HashSet<string> _fadedInImagePaths = new HashSet<string>();
+    
+    private CancellationTokenSource _cancellationSource;
+
+    private RectTransform _rectTransform;
+    private RectTransform _viewportRect; 
+    private static readonly Vector3[] _worldCorners = new Vector3[4];
+
+
+    private const string LIKE_KEY = "like_images";
+    private const string DISLIKE_KEY = "dislike_images";
+
+    public System.Action OnPreferenceChanged;
+    public static event Action OnPreferenceChangedGlobal;
+
+    void Awake()
+    {
+        InitCache();
+        likeButton.onClick.AddListener(ClickLike);
+        dislikeButton.onClick.AddListener(ClickDislike);
+        _rectTransform = GetComponent<RectTransform>();
+    }
+    
+    private void OnDestroy()
+    {
+        _cancellationSource?.Cancel();
+        _cancellationSource?.Dispose();
+    }
+
+    public void SetImage(Sprite sprite)
+    {
+        image.sprite = sprite;
+    }
+
+    public void SetImage(string path)
+    {
+        imagePath = path;
+        _cancellationSource?.Cancel();
+        _cancellationSource?.Dispose();
+        _cancellationSource = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
+        LoadImageAsync(path, _cancellationSource.Token).Forget();
+    }
+    
+    public void SetViewport(RectTransform viewport)
+    {
+        _viewportRect = viewport;
+    }
+
+
+    async UniTaskVoid LoadImageAsync(string path, CancellationToken token)
+    {
+        try
+        {
+            if (_fadedInImagePaths.Contains(path))
+            {
+                image.color = new Color(1, 1, 1, 1);
+            }
+            else
+            {
+                image.color = new Color(1, 1, 1, 0);
+            }
+
+            string fullPath = path; 
+    #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+            fullPath = "file://" + path;
+    #endif
+            
+            UnityWebRequest request = UnityWebRequestTexture.GetTexture(fullPath);
+            await request.SendWebRequest().WithCancellation(token);
+    
+            if (request.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError("º”‘ÿÕº∆¨ ß∞‹: " + request.error + " at path: " + fullPath);
+                return;
+            }
+    
+            Texture2D texture = DownloadHandlerTexture.GetContent(request);
+            if (texture != null)
+            {
+                Sprite sprite = Sprite.Create(texture,
+                    new Rect(0, 0, texture.width, texture.height),
+                    new Vector2(0.5f, 0.5f));
+                image.sprite = sprite;
+
+                if (!_fadedInImagePaths.Contains(path))
+                {
+                    await FadeInEffect(token);
+                    _fadedInImagePaths.Add(path);
+                }
+            }
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            Debug.LogError($"º”‘ÿÕº∆¨ ±∑¢…˙Œ¥‘§¡œµƒ¥ÌŒÛ: {ex}");
+        }
+    }
+    
+    private async UniTask FadeInEffect(CancellationToken token)
+    {
+        
+        if (_viewportRect != null)
+        {
+            await UniTask.WaitUntil(IsVisible, cancellationToken: token);
+        }
+
+        float duration = 0.3f; 
+        float currentTime = 0f;
+        
+        while (currentTime < duration)
+        {
+            currentTime += Time.deltaTime;
+            float alpha = Mathf.Lerp(0f, 1f, currentTime / duration);
+            image.color = new Color(1, 1, 1, alpha);
+            await UniTask.Yield(PlayerLoopTiming.Update, token);
+        }
+
+        image.color = new Color(1, 1, 1, 1);
+    }
+    
+    private bool IsVisible()
+    {
+        if (_viewportRect == null || !gameObject.activeInHierarchy)
+        {
+            return false;
+        }
+
+        _rectTransform.GetWorldCorners(_worldCorners);
+        Vector3 localPos0 = _viewportRect.InverseTransformPoint(_worldCorners[0]);
+        Vector3 localPos2 = _viewportRect.InverseTransformPoint(_worldCorners[2]);
+        
+        Rect viewportRect = _viewportRect.rect;
+        
+        return viewportRect.Overlaps(new Rect(localPos0.x, localPos0.y, localPos2.x - localPos0.x, localPos2.y - localPos0.y), true);
+    }
+
+
+    private void InitCache()
+    {
+        if (likeImages == null)
+        {
+            string likePrefs = PlayerPrefs.GetString(LIKE_KEY, "");
+            likeImages = new HashSet<string>(likePrefs.Split(new[] { ';' }, System.StringSplitOptions.RemoveEmptyEntries));
+        }
+
+        if (dislikeImages == null)
+        {
+            string dislikePrefs = PlayerPrefs.GetString(DISLIKE_KEY, "");
+            dislikeImages = new HashSet<string>(dislikePrefs.Split(new[] { ';' }, System.StringSplitOptions.RemoveEmptyEntries));
+        }
+    }
+
+    private void ClickLike()
+    {
+        bool isLiked = likeImages.Contains(imagePath);
+        if (isLiked) { likeImages.Remove(imagePath); }
+        else
+        {
+            likeImages.Add(imagePath);
+            dislikeImages.Remove(imagePath);
+        }
+        SaveAll();
+        UpdateButtonStates();
+        OnPreferenceChanged?.Invoke();
+    }
+
+    private void ClickDislike()
+    {
+        bool isDisliked = dislikeImages.Contains(imagePath);
+        if (isDisliked) { dislikeImages.Remove(imagePath); }
+        else
+        {
+            dislikeImages.Add(imagePath);
+            likeImages.Remove(imagePath);
+        }
+        SaveAll();
+        UpdateButtonStates();
+        OnPreferenceChanged?.Invoke();
+    }
+
+    public void UpdateButtonStates()
+    {
+        bool liked = likeImages.Contains(imagePath);
+        bool disliked = dislikeImages.Contains(imagePath);
+        likeButton.GetComponent<Image>().color = liked ? Color.green : Color.white;
+        dislikeButton.GetComponent<Image>().color = disliked ? Color.red : Color.white;
+    }
+
+    private void SaveAll()
+    {
+        PlayerPrefs.SetString(LIKE_KEY, string.Join(";", likeImages));
+        PlayerPrefs.SetString(DISLIKE_KEY, string.Join(";", dislikeImages));
+        PlayerPrefs.Save();
+        OnPreferenceChangedGlobal?.Invoke();
+    }
+
+    public static bool HasLike(string path)
+    {
+        if (likeImages == null) new ImageItem().InitCache();
+        return likeImages.Contains(path);
+    }
+
+    public static bool HasDislike(string path)
+    {
+        if (dislikeImages == null) new ImageItem().InitCache();
+        return dislikeImages.Contains(path);
+    }
+}
